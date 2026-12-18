@@ -1,6 +1,6 @@
 # Enterprise AI Knowledge Assistant
 
-An enterprise-style multi-document Retrieval-Augmented Generation (RAG) application that allows authenticated users to ask questions about internal company documents about internal company documents and receive relevant, context-aware answers.
+An enterprise-style multi-document Retrieval-Augmented Generation (RAG) application that allows authenticated users to ask questions about internal company documents and receive relevant, context-aware answers.
 
 The application supports PDF, DOCX, and TXT documents. Documents are processed, cleaned, chunked, converted into vector embeddings, and stored in Qdrant for semantic search.
 
@@ -33,7 +33,7 @@ The application also includes JWT-based authentication, Redis-powered conversati
 - Recent chat sessions
 - New chat functionality
 - Fallback handling for unavailable or irrelevant information
-- Docker-based Qdrant and Redis services
+- Full-stack Docker Compose deployment (FastAPI, Streamlit, Qdrant, and Redis)
 
 ---
 
@@ -161,7 +161,7 @@ Store in Qdrant
 
 For PDF documents, page numbers are preserved during extraction.
 
-For DOCX documents, the document is converted to PDF before page-based extraction.
+For DOCX documents, text is extracted directly using python-docx.
 
 #### 2. Text Chunking
 
@@ -389,6 +389,7 @@ enterprise-ai-knowledge-assistant/
 │   │   ├── auth.py
 │   │   ├── chat.py
 │   │   ├── document.py
+│   │   ├── employee.py
 │   │   └── login.py
 │   │
 │   ├── schemas/
@@ -421,9 +422,11 @@ enterprise-ai-knowledge-assistant/
 │   └── documents/
 │
 ├── streamlit_app.py
+├── Dockerfile
+├── docker-compose.yml
+├── .dockerignore
 ├── requirements.txt
 ├── .gitignore
-├── requirements.txt
 └── README.md
 ```
 ## Technology Stack
@@ -440,11 +443,15 @@ enterprise-ai-knowledge-assistant/
 | Vector Database | Qdrant |
 | Cache / Memory | Redis |
 | Authentication | JWT |
-| Document Processing | PyMuPDF, python-docx, docx2pdf |
+| Document Processing | PyMuPDF, python-docx |
 | Text Splitting | RecursiveCharacterTextSplitter |
 | Data Validation | Pydantic |
-| Containerization | Docker |
+| Containerization | Docker, Docker Compose |
 | Version Control | Git / GitHub |
+
+### Login
+
+**POST /login/LoginCredential**
 
 Used to authenticate the user and generate a JWT token.
 
@@ -487,6 +494,36 @@ Client
 PROJECTS
 
 ## Running the Project
+
+### Docker Compose Quick Start
+
+Make sure Docker Desktop (or Docker Engine with the Compose plugin) is running. Create the `.env` file in the project root and configure the required environment variables:
+
+```env
+APP_NAME=Enterprise AI Knowledge Assistant
+GEMINI_API_KEY=your_gemini_api_key
+SECRET_KEY=your_secret_key
+```
+
+Build and start the full application stack:
+
+```bash
+docker compose up --build
+```
+
+Application URLs:
+
+- Streamlit: http://localhost:8501
+- FastAPI: http://localhost:8000
+- Swagger API documentation: http://localhost:8000/docs
+
+**Demo Login Credentials**
+
+- Username: `yokesh`
+- Password: `Hello@123`
+
+### Manual Setup
+
 Prerequisites
 
 ## Install the following:
