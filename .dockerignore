@@ -1,0 +1,7 @@
+ent_ai_env/
+.venv/
+__pycache__/
+*.pyc
+.git/
+.env
+*.ipynb

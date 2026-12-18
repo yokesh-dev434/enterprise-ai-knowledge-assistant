@@ -1,7 +1,10 @@
+import os
 import json
-
 import requests
 import streamlit as st
+
+
+BACKEND_URL = os.getenv("BACKEND_URL", "http://127.0.0.1:8000")
 
 
 # ---------------- SESSION STATE ----------------
@@ -46,7 +49,7 @@ st.sidebar.subheader("Recent Chats")
 try:
 
     response = requests.get(
-        "http://127.0.0.1:8000/chat/sessions",
+        f"{BACKEND_URL}/chat/sessions",
         headers={
             "Authorization": f"Bearer {token}"
         },
@@ -67,7 +70,7 @@ try:
                 st.session_state["session_id"] = session_id
 
                 conversation_response = requests.get(
-                    f"http://127.0.0.1:8000/chat/sessions/{session_id}",
+                    f"{BACKEND_URL}/chat/sessions/{session_id}",
                     headers={
                         "Authorization": f"Bearer {token}"
                     },
@@ -159,7 +162,7 @@ if user_query:
         try:
 
             response = requests.post(
-                "http://127.0.0.1:8000/chat/main_chat",
+                f"{BACKEND_URL}/chat/main_chat",
                 headers={
                     "Authorization": f"Bearer {token}"
                 },

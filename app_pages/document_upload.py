@@ -1,5 +1,8 @@
+import os
 import requests
 import streamlit as st
+
+BACKEND_URL = os.getenv("BACKEND_URL", "http://127.0.0.1:8000")
 
 
 # ---------------- AUTH ----------------
@@ -66,7 +69,7 @@ if st.button("Upload Document"):
         try:
 
             response = requests.post(
-                "http://127.0.0.1:8000/documents/",
+                f"{BACKEND_URL}/documents/",
                 headers={
                     "Authorization": f"Bearer {token}"
                 },

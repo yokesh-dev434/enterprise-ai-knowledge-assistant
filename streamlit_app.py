@@ -1,6 +1,9 @@
 import requests
 import streamlit as st
 
+import os
+
+BACKEND_URL = os.getenv("BACKEND_URL", "http://127.0.0.1:8000")
 
 # ---------------- LOGIN PAGE ----------------
 
@@ -27,7 +30,7 @@ def login_page():
 
             try:
                 response = requests.post(
-                    "http://127.0.0.1:8000/login/LoginCredential",
+                    f"{BACKEND_URL}/login/LoginCredential",
                     json={
                         "user_name": username,
                         "password": password

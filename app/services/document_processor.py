@@ -166,7 +166,8 @@
 
 
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-from docx2pdf import convert
+from docx import Document
+
 import fitz
 import os
 
@@ -199,29 +200,17 @@ def extract_text(file_path):
     # ---------------- DOCX ----------------
 
     elif extension == ".docx":
+        doc = Document(file_path)
 
-        # Convert DOCX to PDF
-        pdf_path = os.path.splitext(file_path)[0] + ".pdf"
+        text = "\n".join(
+            [para.text for para in doc.paragraphs if para.text.strip()]
+        )
 
-        convert(file_path, pdf_path)
+        return [{
+            "text": text,
+            "page": 1
+        }]
 
-        # Extract text from converted PDF
-        doc = fitz.open(pdf_path)
-
-        pages = []
-
-        for page_number, page in enumerate(doc, start=1):
-
-            text = page.get_text()
-
-            pages.append({
-                "text": text,
-                "page": page_number
-            })
-
-        doc.close()
-
-        return pages
 
     # ---------------- TXT ----------------
 

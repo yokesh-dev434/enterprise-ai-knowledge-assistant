@@ -4,12 +4,13 @@ from qdrant_client.models import Filter, FieldCondition, MatchValue
 # Qdrant connection
 # ---------------------------------------
 
+import os
+
 client = QdrantClient(
-    host="localhost",
-    port=6333
+    host=os.getenv("QDRANT_HOST", "localhost"),
+    port=int(os.getenv("QDRANT_PORT", 6333))
 )
 collection_name = "knowledge_v1"
-
 
 # ---------------------------------------
 # Similarity Search
